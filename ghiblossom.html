@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ghiblossom — every petal tells a story</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FAF6F0;
+    --blush: #F2D9C8;
+    --rose: #C97E6A;
+    --deep-rose: #8B4A3A;
+    --green: #6B8F71;
+    --sage: #9DB5A0;
+    --dark: #2C1810;
+    --muted: #7A6258;
+    --gold: #C9A96E;
+    --light-gold: #F0E4C8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    background: var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-trail {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, width 0.3s, height 0.3s;
+    opacity: 0.5;
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(250, 246, 240, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 126, 106, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-style: italic;
+    color: var(--deep-rose);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--rose); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--rose);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--deep-rose);
+    color: #fff !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--rose); transform: translateY(-1px); color: #fff !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ───── HERO ───── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--light-gold);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+    position: relative;
+    display: inline-block;
+  }
+  .hero-title em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 3px;
+    background: var(--blush);
+    z-index: -1;
+    transform: scaleX(0);
+    animation: underlineGrow 0.8s 0.8s ease forwards;
+  }
+  @keyframes underlineGrow { to { transform: scaleX(1); } }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--dark);
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.3s, transform 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--deep-rose); transform: translateY(-2px); }
+  .btn-primary svg { transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--rose); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201, 126, 106, 0.2);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--blush);
+  }
+
+  .hero-illustration {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* SVG floral illustration inside hero */
+  .hero-floral-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .floating-card {
+    position: absolute;
+    background: rgba(250, 246, 240, 0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 8px 32px rgba(44, 24, 16, 0.08);
+  }
+  .card-bottom-left {
+    bottom: 2.5rem; left: 2rem;
+    animation: float 4s 0.5s ease-in-out infinite;
+  }
+  .card-top-right {
+    top: 6rem; right: 2rem;
+    animation: float 4s 1s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .fcard-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .fcard-value { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--dark); font-weight: 600; }
+  .fcard-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ───── MARQUEE ───── */
+  .marquee-wrap {
+    background: var(--dark);
+    padding: 1rem 0;
+    overflow: hidden;
+    display: flex;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-track span {
+    color: var(--blush);
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .marquee-track span.dot { color: var(--rose); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ───── SECTION COMMONS ───── */
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1rem;
+  }
+  .section-tag::before {
+    content: '';
+    width: 20px; height: 1.5px;
+    background: var(--rose);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--dark);
+  }
+
+  /* ───── FEATURED PRODUCTS ───── */
+  .products-section {
+    padding: 8rem 4rem;
+  }
+
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    position: relative;
+    cursor: none;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(44, 24, 16, 0.12);
+  }
+
+  .product-card:first-child {
+    grid-row: span 2;
+  }
+
+  .product-img {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-card:first-child .product-img { height: 340px; }
+
+  .product-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: var(--rose);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+    z-index: 2;
+  }
+
+  .product-wishlist {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 36px; height: 36px;
+    background: rgba(250, 246, 240, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: none;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .product-wishlist:hover { background: var(--blush); }
+  .product-wishlist svg { width: 16px; height: 16px; color: var(--rose); }
+
+  .product-info {
+    padding: 1.25rem;
+  }
+  .product-category {
+    font-size: 0.72rem;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--deep-rose);
+  }
+  .add-btn {
+    width: 36px; height: 36px;
+    background: var(--dark);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .add-btn:hover { background: var(--rose); transform: scale(1.1); }
+
+  /* ───── OCCASION STRIP ───── */
+  .occasions-section {
+    padding: 5rem 4rem;
+    background: var(--dark);
+  }
+  .occasions-header { margin-bottom: 3rem; }
+  .occasions-header .section-title { color: #fff; }
+  .occasions-header .section-tag { color: var(--blush); }
+  .occasions-header .section-tag::before { background: var(--blush); }
+
+  .occasions-scroll {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1rem;
+  }
+  .occasions-scroll::-webkit-scrollbar { display: none; }
+
+  .occasion-pill {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    width: 160px;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    cursor: none;
+  }
+  .occasion-pill:hover {
+    background: rgba(201, 126, 106, 0.15);
+    border-color: var(--rose);
+    transform: translateY(-4px);
+  }
+  .occasion-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .occasion-name {
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 400;
+    display: block;
+  }
+  .occasion-count {
+    color: var(--sage);
+    font-size: 0.75rem;
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  /* ───── PROMISE SECTION ───── */
+  .promise-section {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .promise-visual {
+    position: relative;
+    height: 500px;
+  }
+
+  .promise-big-circle {
+    position: absolute;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: var(--blush);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .promise-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 440px; height: 440px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201, 126, 106, 0.4);
+    animation: spin 30s linear infinite;
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .ring-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--rose);
+    border-radius: 50%;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .promise-features {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .promise-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+  .promise-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--light-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+  }
+  .promise-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.35rem;
+  }
+  .promise-text p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ───── TESTIMONIALS ───── */
+  .testimonials-section {
+    padding: 8rem 4rem;
+    background: var(--light-gold);
+  }
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .testi-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+  }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--blush);
+    position: absolute;
+    top: -0.5rem; left: 1.5rem;
+    line-height: 1;
+  }
+  .testi-text {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
+    font-weight: 300;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--blush);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rose);
+  }
+  .testi-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--dark);
+    display: block;
+  }
+  .testi-role { font-size: 0.78rem; color: var(--muted); }
+  .testi-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+
+  /* ───── NEWSLETTER ───── */
+  .newsletter-section {
+    padding: 8rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-section::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    opacity: 0.5;
+  }
+  .newsletter-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .newsletter-section .section-title { margin-bottom: 1rem; }
+  .newsletter-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0.75rem;
+    background: #fff;
+    border-radius: 50px;
+    padding: 0.5rem;
+    box-shadow: 0 8px 32px rgba(44,24,16,0.08);
+    border: 1px solid rgba(201,126,106,0.15);
+  }
+  .newsletter-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0.6rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--dark);
+    background: transparent;
+  }
+  .newsletter-input::placeholder { color: var(--muted); }
+  .newsletter-btn {
+    background: var(--deep-rose);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.75rem 1.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .newsletter-btn:hover { background: var(--rose); }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: var(--dark);
+    color: rgba(250,246,240,0.7);
+    padding: 5rem 4rem 3rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; color: var(--blush); }
+  .footer-brand p { font-size: 0.875rem; line-height: 1.7; font-weight: 300; max-width: 260px; }
+  .footer-col h4 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,246,240,0.4);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.75rem; }
+  .footer-col a {
+    color: rgba(250,246,240,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--blush); }
+  .footer-bottom {
+    border-top: 1px solid rgba(250,246,240,0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { font-size: 0.8rem; }
+  .footer-socials { display: flex; gap: 1rem; }
+  .footer-socials a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(250,246,240,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(250,246,240,0.6);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .footer-socials a:hover { border-color: var(--rose); color: var(--rose); }
+
+  /* ───── SCROLL REVEAL ───── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ghi<span>blossom</span></div>
+  <ul class="nav-links">
+    <li><a href="#produk">Koleksi</a></li>
+    <li><a href="#occasion">Momen</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a href="#produk" class="nav-cta">Pesan Sekarang</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">✦ Pengiriman Hari Ini Tersedia</div>
+    <h1 class="hero-title">
+      Every petal<br>
+      tells<br>
+      <em>a story</em>
+    </h1>
+    <p class="hero-subtitle">
+      Setiap karangan merupakan cerita yang belum terucap — kami rangkai keindahan, kamu sampaikan cinta.
+    </p>
+    <div class="hero-actions">
+      <a href="#produk" class="btn-primary">
+        Jelajahi Koleksi
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#tentang" class="btn-ghost">
+        Tentang Kami →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Jenis Bunga</span>
+      </div>
+      <div>
+        <span class="stat-num">12K</span>
+        <span class="stat-label">Pelanggan Puas</span>
+      </div>
+      <div>
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Rating</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- SVG Hero Illustration -->
+    <svg class="hero-floral-bg" viewBox="0 0 700 800" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background petal shapes -->
+      <circle cx="350" cy="400" r="260" fill="#EEC9B5" opacity="0.4"/>
+      <circle cx="350" cy="400" r="200" fill="#E8B9A0" opacity="0.3"/>
+
+      <!-- Large center rose -->
+      <g transform="translate(350,400)">
+        <!-- Petals outer ring -->
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#C97E6A" opacity="0.9" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#D4907E" opacity="0.85" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#C97E6A" opacity="0.9" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#D4907E" opacity="0.85" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#C97E6A" opacity="0.9" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#D4907E" opacity="0.85" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#C97E6A" opacity="0.9" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-90" rx="38" ry="55" fill="#D4907E" opacity="0.85" transform="rotate(315)"/>
+        <!-- Petals inner ring -->
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#B56A58" opacity="0.95" transform="rotate(22)"/>
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#C47A67" opacity="0.9" transform="rotate(67)"/>
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#B56A58" opacity="0.95" transform="rotate(112)"/>
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#C47A67" opacity="0.9" transform="rotate(157)"/>
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#B56A58" opacity="0.95" transform="rotate(202)"/>
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#C47A67" opacity="0.9" transform="rotate(247)"/>
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#B56A58" opacity="0.95" transform="rotate(292)"/>
+        <ellipse cx="0" cy="-60" rx="28" ry="42" fill="#C47A67" opacity="0.9" transform="rotate(337)"/>
+        <!-- Center -->
+        <circle cx="0" cy="0" r="30" fill="#8B4A3A"/>
+        <circle cx="0" cy="0" r="18" fill="#A05545"/>
+        <circle cx="-5" cy="-5" r="8" fill="#C97E6A" opacity="0.6"/>
+      </g>
+
+      <!-- Stem -->
+      <path d="M350 660 Q355 580 350 530 Q345 490 350 460" stroke="#6B8F71" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+      <!-- Leaves -->
+      <ellipse cx="320" cy="580" rx="30" ry="14" fill="#6B8F71" transform="rotate(-35, 320, 580)"/>
+      <ellipse cx="380" cy="540" rx="28" ry="13" fill="#5A7A60" transform="rotate(30, 380, 540)"/>
+      <ellipse cx="310" cy="510" rx="26" ry="12" fill="#6B8F71" transform="rotate(-40, 310, 510)"/>
+
+      <!-- Small decorative flowers around -->
+      <!-- Top left flower -->
+      <g transform="translate(120,180)">
+        <circle cx="0" cy="-22" r="12" fill="#F2D9C8" opacity="0.8"/>
+        <circle cx="0" cy="-22" r="12" fill="#F2D9C8" opacity="0.8" transform="rotate(60)"/>
+        <circle cx="0" cy="-22" r="12" fill="#F2D9C8" opacity="0.8" transform="rotate(120)"/>
+        <circle cx="0" cy="-22" r="12" fill="#F2D9C8" opacity="0.8" transform="rotate(180)"/>
+        <circle cx="0" cy="-22" r="12" fill="#F2D9C8" opacity="0.8" transform="rotate(240)"/>
+        <circle cx="0" cy="-22" r="12" fill="#F2D9C8" opacity="0.8" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="10" fill="#C97E6A"/>
+      </g>
+
+      <!-- Top right flower -->
+      <g transform="translate(580,160)">
+        <circle cx="0" cy="-18" r="10" fill="#E8B9A0" opacity="0.9"/>
+        <circle cx="0" cy="-18" r="10" fill="#E8B9A0" opacity="0.9" transform="rotate(60)"/>
+        <circle cx="0" cy="-18" r="10" fill="#E8B9A0" opacity="0.9" transform="rotate(120)"/>
+        <circle cx="0" cy="-18" r="10" fill="#E8B9A0" opacity="0.9" transform="rotate(180)"/>
+        <circle cx="0" cy="-18" r="10" fill="#E8B9A0" opacity="0.9" transform="rotate(240)"/>
+        <circle cx="0" cy="-18" r="10" fill="#E8B9A0" opacity="0.9" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="8" fill="#8B4A3A"/>
+      </g>
+
+      <!-- Bottom right mini -->
+      <g transform="translate(540,620)">
+        <ellipse cx="0" cy="-15" rx="8" ry="14" fill="#9DB5A0" opacity="0.8" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="14" fill="#9DB5A0" opacity="0.8" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="14" fill="#9DB5A0" opacity="0.8" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="14" fill="#9DB5A0" opacity="0.8" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="14" fill="#9DB5A0" opacity="0.8" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="7" fill="#6B8F71"/>
+      </g>
+
+      <!-- Bottom left accent -->
+      <g transform="translate(160,650)">
+        <ellipse cx="0" cy="-20" rx="10" ry="16" fill="#C9A96E" opacity="0.7" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-20" rx="10" ry="16" fill="#C9A96E" opacity="0.7" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-20" rx="10" ry="16" fill="#C9A96E" opacity="0.7" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-20" rx="10" ry="16" fill="#C9A96E" opacity="0.7" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-20" rx="10" ry="16" fill="#C9A96E" opacity="0.7" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="9" fill="#BA7517"/>
+      </g>
+
+      <!-- Floating petals -->
+      <ellipse cx="80" cy="350" rx="12" ry="7" fill="#C97E6A" opacity="0.4" transform="rotate(-20, 80, 350)"/>
+      <ellipse cx="620" cy="420" rx="10" ry="6" fill="#F2D9C8" opacity="0.6" transform="rotate(15, 620, 420)"/>
+      <ellipse cx="200" cy="700" rx="8" ry="5" fill="#C97E6A" opacity="0.35" transform="rotate(30, 200, 700)"/>
+      <ellipse cx="500" cy="280" rx="9" ry="5" fill="#9DB5A0" opacity="0.5" transform="rotate(-10, 500, 280)"/>
+      <ellipse cx="130" cy="450" rx="7" ry="4" fill="#E8B9A0" opacity="0.5" transform="rotate(40, 130, 450)"/>
+
+      <!-- Dots scatter -->
+      <circle cx="90" cy="250" r="4" fill="#C97E6A" opacity="0.4"/>
+      <circle cx="600" cy="350" r="3" fill="#C9A96E" opacity="0.5"/>
+      <circle cx="180" cy="600" r="5" fill="#6B8F71" opacity="0.3"/>
+      <circle cx="500" cy="680" r="3" fill="#C97E6A" opacity="0.4"/>
+      <circle cx="640" cy="550" r="4" fill="#E8B9A0" opacity="0.5"/>
+    </svg>
+
+    <!-- Floating cards -->
+    <div class="floating-card card-bottom-left">
+      <div class="fcard-label">Bunga Terlaris</div>
+      <div class="fcard-value">Rose Bloom</div>
+      <div class="fcard-stars">★★★★★</div>
+    </div>
+    <div class="floating-card card-top-right">
+      <div class="fcard-label">Pengiriman Cepat</div>
+      <div class="fcard-value">Hari Ini Sampai 🚚</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Mawar Segar</span><span class="dot">✦</span>
+    <span>Tulip Impor</span><span class="dot">✦</span>
+    <span>Buket Pernikahan</span><span class="dot">✦</span>
+    <span>Rangkaian Ulang Tahun</span><span class="dot">✦</span>
+    <span>Bunga Papan</span><span class="dot">✦</span>
+    <span>Hampers Eksklusif</span><span class="dot">✦</span>
+    <span>Pesan Custom</span><span class="dot">✦</span>
+    <span>Pengiriman Jakarta & Sekitarnya</span><span class="dot">✦</span>
+    <!-- Duplicate for infinite loop -->
+    <span>Mawar Segar</span><span class="dot">✦</span>
+    <span>Tulip Impor</span><span class="dot">✦</span>
+    <span>Buket Pernikahan</span><span class="dot">✦</span>
+    <span>Rangkaian Ulang Tahun</span><span class="dot">✦</span>
+    <span>Bunga Papan</span><span class="dot">✦</span>
+    <span>Hampers Eksklusif</span><span class="dot">✦</span>
+    <span>Pesan Custom</span><span class="dot">✦</span>
+    <span>Pengiriman Jakarta & Sekitarnya</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="produk">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-tag">Koleksi Pilihan</div>
+      <h2 class="section-title">Rangkaian<br><em style="font-style:italic;color:var(--rose)">Terbaik Kami</em></h2>
+    </div>
+    <a href="#" style="color:var(--muted);font-size:0.9rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;">Lihat Semua →</a>
+  </div>
+
+  <div class="products-grid reveal">
+    <!-- Card 1 - tall -->
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#F2D9C8,#E8B9A0);">
+        <svg viewBox="0 0 200 260" width="180">
+          <g transform="translate(100,130)">
+            <ellipse cx="0" cy="-45" rx="20" ry="30" fill="#C97E6A" opacity="0.9" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-45" rx="20" ry="30" fill="#D4907E" opacity="0.85" transform="rotate(51.4)"/>
+            <ellipse cx="0" cy="-45" rx="20" ry="30" fill="#C97E6A" opacity="0.9" transform="rotate(102.8)"/>
+            <ellipse cx="0" cy="-45" rx="20" ry="30" fill="#D4907E" opacity="0.85" transform="rotate(154.2)"/>
+            <ellipse cx="0" cy="-45" rx="20" ry="30" fill="#C97E6A" opacity="0.9" transform="rotate(205.6)"/>
+            <ellipse cx="0" cy="-45" rx="20" ry="30" fill="#D4907E" opacity="0.85" transform="rotate(257)"/>
+            <ellipse cx="0" cy="-45" rx="20" ry="30" fill="#C97E6A" opacity="0.9" transform="rotate(308.4)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="22" fill="#B56A58" transform="rotate(25)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="22" fill="#C47A67" transform="rotate(77)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="22" fill="#B56A58" transform="rotate(129)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="22" fill="#C47A67" transform="rotate(181)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="22" fill="#B56A58" transform="rotate(233)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="22" fill="#C47A67" transform="rotate(285)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="22" fill="#C47A67" transform="rotate(337)"/>
+            <circle cx="0" cy="0" r="16" fill="#8B4A3A"/>
+            <circle cx="-3" cy="-3" r="6" fill="#C97E6A" opacity="0.5"/>
+          </g>
+          <path d="M100 200 Q103 175 100 155" stroke="#6B8F71" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="83" cy="190" rx="16" ry="7" fill="#6B8F71" transform="rotate(-30,83,190)"/>
+          <ellipse cx="117" cy="175" rx="14" ry="6" fill="#5A7A60" transform="rotate(25,117,175)"/>
+        </svg>
+        <span class="product-badge">Terlaris</span>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Mawar Premium</div>
+        <div class="product-name">Rose Bloom</div>
+        <div class="product-footer">
+          <span class="product-price">Rp 250.000</span>
+          <button class="add-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#E1EEE3,#C8DEC9);">
+        <svg viewBox="0 0 200 200" width="160">
+          <g transform="translate(100,95)">
+            <ellipse cx="0" cy="-35" rx="16" ry="24" fill="#9DB5A0" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-35" rx="16" ry="24" fill="#8BA990" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-35" rx="16" ry="24" fill="#9DB5A0" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-35" rx="16" ry="24" fill="#8BA990" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-35" rx="16" ry="24" fill="#9DB5A0" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="13" fill="#6B8F71"/>
+            <circle cx="-2" cy="-2" r="5" fill="#9DB5A0" opacity="0.6"/>
+          </g>
+          <path d="M100 155 Q102 140 100 125" stroke="#6B8F71" stroke-width="3" fill="none"/>
+        </svg>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Hijau Tropis</div>
+        <div class="product-name">Green Serenity</div>
+        <div class="product-footer">
+          <span class="product-price">Rp 195.000</span>
+          <button class="add-btn"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#F5ECD5,#EDD9A8);">
+        <svg viewBox="0 0 200 200" width="160">
+          <g transform="translate(100,95)">
+            <ellipse cx="0" cy="-38" rx="18" ry="26" fill="#C9A96E" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-38" rx="18" ry="26" fill="#DDBC82" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-38" rx="18" ry="26" fill="#C9A96E" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-38" rx="18" ry="26" fill="#DDBC82" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-38" rx="18" ry="26" fill="#C9A96E" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-38" rx="18" ry="26" fill="#DDBC82" transform="rotate(300)"/>
+            <circle cx="0" cy="0" r="15" fill="#BA7517"/>
+            <circle cx="-2" cy="-2" r="6" fill="#C9A96E" opacity="0.5"/>
+          </g>
+        </svg>
+        <span class="product-badge">Baru</span>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Bunga Surya</div>
+        <div class="product-name">Buttercream Petals</div>
+        <div class="product-footer">
+          <span class="product-price">Rp 175.000</span>
+          <button class="add-btn"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#F0E0EE,#E8C8E4);">
+        <svg viewBox="0 0 200 200" width="150">
+          <g transform="translate(70,95)">
+            <ellipse cx="0" cy="-30" rx="14" ry="20" fill="#D4A0CC" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="20" fill="#C990BB" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="20" fill="#D4A0CC" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="20" fill="#C990BB" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-30" rx="14" ry="20" fill="#D4A0CC" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="11" fill="#9B5B9B"/>
+          </g>
+          <g transform="translate(130,105)">
+            <ellipse cx="0" cy="-25" rx="12" ry="18" fill="#D4A0CC" transform="rotate(30)"/>
+            <ellipse cx="0" cy="-25" rx="12" ry="18" fill="#C990BB" transform="rotate(102)"/>
+            <ellipse cx="0" cy="-25" rx="12" ry="18" fill="#D4A0CC" transform="rotate(174)"/>
+            <ellipse cx="0" cy="-25" rx="12" ry="18" fill="#C990BB" transform="rotate(246)"/>
+            <ellipse cx="0" cy="-25" rx="12" ry="18" fill="#D4A0CC" transform="rotate(318)"/>
+            <circle cx="0" cy="0" r="9" fill="#9B5B9B"/>
+          </g>
+        </svg>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Lavender & Violet</div>
+        <div class="product-name">Moonlight Lavender</div>
+        <div class="product-footer">
+          <span class="product-price">Rp 215.000</span>
+          <button class="add-btn"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#FFE8DC,#FFCDB5);">
+        <svg viewBox="0 0 200 200" width="150">
+          <g transform="translate(100,90)">
+            <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#FFAB8B" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#FF9070" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#FFAB8B" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#FF9070" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#FFAB8B" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#FF9070" transform="rotate(300)"/>
+            <circle cx="0" cy="0" r="16" fill="#E05020"/>
+            <circle cx="-3" cy="-3" r="6" fill="#FF9070" opacity="0.5"/>
+          </g>
+        </svg>
+        <span class="product-badge">Diskon 20%</span>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Gerbera Cerah</div>
+        <div class="product-name">Blush Daisy</div>
+        <div class="product-footer">
+          <span class="product-price">Rp 155.000</span>
+          <button class="add-btn"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section class="occasions-section" id="occasion">
+  <div class="occasions-header reveal">
+    <div class="section-tag">Untuk Setiap Momen</div>
+    <h2 class="section-title">Temukan Bunga<br>yang Tepat</h2>
+  </div>
+  <div class="occasions-scroll reveal">
+    <div class="occasion-pill">
+      <span class="occasion-icon">💍</span>
+      <span class="occasion-name">Wedding</span>
+      <span class="occasion-count">48 produk</span>
+    </div>
+    <div class="occasion-pill">
+      <span class="occasion-icon">🎂</span>
+      <span class="occasion-name">Birthday</span>
+      <span class="occasion-count">63 produk</span>
+    </div>
+    <div class="occasion-pill">
+      <span class="occasion-icon">💐</span>
+      <span class="occasion-name">Graduate</span>
+      <span class="occasion-count">35 produk</span>
+    </div>
+    <div class="occasion-pill">
+      <span class="occasion-icon">❤️</span>
+      <span class="occasion-name">Valentine</span>
+      <span class="occasion-count">29 produk</span>
+    </div>
+    <div class="occasion-pill">
+      <span class="occasion-icon">🏢</span>
+      <span class="occasion-name">Grand Opening</span>
+      <span class="occasion-count">22 produk</span>
+    </div>
+    <div class="occasion-pill">
+      <span class="occasion-icon">🕊️</span>
+      <span class="occasion-name">Duka Cita</span>
+      <span class="occasion-count">18 produk</span>
+    </div>
+    <div class="occasion-pill">
+      <span class="occasion-icon">🎁</span>
+      <span class="occasion-name">Hampers</span>
+      <span class="occasion-count">41 produk</span>
+    </div>
+    <div class="occasion-pill">
+      <span class="occasion-icon">✨</span>
+      <span class="occasion-name">Custom</span>
+      <span class="occasion-count">Tak terbatas</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise-section" id="tentang">
+  <div class="promise-visual reveal">
+    <div class="promise-ring">
+      <div class="ring-dot"></div>
+    </div>
+    <div class="promise-big-circle">
+      <svg viewBox="0 0 300 300" width="260">
+        <!-- Big decorative rose -->
+        <g transform="translate(150,145)">
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#C97E6A" opacity="0.9" transform="rotate(0)"/>
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#D4907E" opacity="0.85" transform="rotate(45)"/>
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#C97E6A" opacity="0.9" transform="rotate(90)"/>
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#D4907E" opacity="0.85" transform="rotate(135)"/>
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#C97E6A" opacity="0.9" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#D4907E" opacity="0.85" transform="rotate(225)"/>
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#C97E6A" opacity="0.9" transform="rotate(270)"/>
+          <ellipse cx="0" cy="-60" rx="26" ry="38" fill="#D4907E" opacity="0.85" transform="rotate(315)"/>
+          <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#B56A58" transform="rotate(22)"/>
+          <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#C47A67" transform="rotate(112)"/>
+          <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#B56A58" transform="rotate(202)"/>
+          <ellipse cx="0" cy="-40" rx="18" ry="28" fill="#C47A67" transform="rotate(292)"/>
+          <circle cx="0" cy="0" r="22" fill="#8B4A3A"/>
+          <circle cx="-4" cy="-4" r="9" fill="#C97E6A" opacity="0.5"/>
+        </g>
+        <path d="M150 215 Q153 195 150 175" stroke="#6B8F71" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="132" cy="208" rx="20" ry="9" fill="#6B8F71" transform="rotate(-35,132,208)"/>
+        <ellipse cx="168" cy="193" rx="18" ry="8" fill="#5A7A60" transform="rotate(30,168,193)"/>
+        <!-- Small accent flowers -->
+        <g transform="translate(55,80)">
+          <ellipse cx="0" cy="-18" rx="9" ry="13" fill="#F2D9C8" transform="rotate(0)"/>
+          <ellipse cx="0" cy="-18" rx="9" ry="13" fill="#E8C9B5" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-18" rx="9" ry="13" fill="#F2D9C8" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-18" rx="9" ry="13" fill="#E8C9B5" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-18" rx="9" ry="13" fill="#F2D9C8" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="8" fill="#C97E6A"/>
+        </g>
+        <g transform="translate(245,220)">
+          <ellipse cx="0" cy="-16" rx="8" ry="11" fill="#9DB5A0" transform="rotate(0)"/>
+          <ellipse cx="0" cy="-16" rx="8" ry="11" fill="#8BA990" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-16" rx="8" ry="11" fill="#9DB5A0" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-16" rx="8" ry="11" fill="#8BA990" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-16" rx="8" ry="11" fill="#9DB5A0" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="7" fill="#6B8F71"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="promise-features reveal">
+    <div class="section-tag">Mengapa Florit?</div>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">Komitmen<br>Kami Untuk<br><em style="font-style:italic;color:var(--rose)">Kamu</em></h2>
+
+    <div class="promise-item">
+      <div class="promise-icon-wrap">🌸</div>
+      <div class="promise-text">
+        <h3>Bunga 100% Segar</h3>
+        <p>Kami mengambil langsung dari kebun pilihan setiap pagi. Kesegaran adalah janji kami yang tidak pernah kami kompromikan.</p>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon-wrap">🚚</div>
+      <div class="promise-text">
+        <h3>Pengiriman Tepat Waktu</h3>
+        <p>Pengiriman express 2-4 jam ke seluruh Jakarta dan sekitarnya. Kami pastikan bunga tiba dalam kondisi sempurna.</p>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon-wrap">🎨</div>
+      <div class="promise-text">
+        <h3>Desain Custom</h3>
+        <p>Tim floral designer kami akan mewujudkan visi kamu menjadi karangan bunga yang unik dan personal.</p>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon-wrap">💚</div>
+      <div class="promise-text">
+        <h3>Ramah Lingkungan</h3>
+        <p>Kemasan kami 100% biodegradable. Kami percaya keindahan tidak harus datang dengan mengorbankan bumi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="testimonials-header reveal">
+    <div class="section-tag" style="justify-content:center;">Kata Mereka</div>
+    <h2 class="section-title">Ribuan Pelanggan<br><em style="font-style:italic;color:var(--rose)">Bahagia</em></h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Bunga mawarnya segar banget dan rancangannya sangat cantik! Pesanan datang tepat waktu untuk anniversary kami. Pasangan saya sangat terkejut dan bahagia. Pasti akan pesan lagi!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div>
+          <span class="testi-name">Sari Rahayu</span>
+          <span class="testi-role">Pelanggan Setia</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Sudah 3 kali pesan di Florit untuk berbagai acara. Kualitasnya selalu konsisten dan pelayanannya ramah. Buket wisuda saya jadi centrepiece foto yang luar biasa!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">DA</div>
+        <div>
+          <span class="testi-name">Safira </span>
+          <span class="testi-role">Pelanggan 2 Tahun</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Custom order untuk pernikahan kami luar biasa! Tim Florit benar-benar mendengarkan dan mewujudkan tema garden party yang kami impikan. Semua tamu kagum dengan dekorasinya!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RP</div>
+        <div>
+          <span class="testi-name">Rina & Pandu</span>
+          <span class="testi-role">Pasangan Pengantin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="kontak">
+  <div class="newsletter-inner reveal">
+    <div class="section-tag" style="justify-content:center;margin-bottom:1rem;">Tetap Terhubung</div>
+    <h2 class="section-title">Dapat Promo &amp;<br><em style="font-style:italic;color:var(--rose)">Inspirasi Bunga</em></h2>
+    <p class="newsletter-sub">Daftar newsletter kami dan dapatkan diskon 10% untuk pesanan pertama kamu, plus inspirasi rangkaian bunga terbaru setiap minggu.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Masukkan email kamu...">
+      <button class="newsletter-btn">Daftar Sekarang</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="nav-logo">Ghiblossom</span>
+      <p>Merangkai keindahan, menyampaikan cinta. Toko bunga premium dengan layanan tulus dari hati.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Koleksi</h4>
+      <ul>
+        <li><a href="#">Mawar Segar</a></li>
+        <li><a href="#">Tulip Impor</a></li>
+        <li><a href="#">Bunga Tropis</a></li>
+        <li><a href="#">Rangkaian Mix</a></li>
+        <li><a href="#">Hampers Gift</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <ul>
+        <li><a href="#">Pengiriman</a></li>
+        <li><a href="#">Custom Order</a></li>
+        <li><a href="#">Wedding Florist</a></li>
+        <li><a href="#">Event Decoration</a></li>
+        <li><a href="#">Subscription</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Blog Bunga</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Hubungi Kami</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Ghiblossom. Semua hak dilindungi. Dibuat dengan 🌸 di Jakarta.</p>
+    <div class="footer-socials">
+      <a href="#">ig</a>
+      <a href="#">wa</a>
+      <a href="#">tk</a>
+      <a href="#">fb</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateTrail() {
+    tx += (mx - tx) * 0.15;
+    ty += (my - ty) * 0.15;
+    trail.style.left = tx + 'px';
+    trail.style.top = ty + 'px';
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+
+  // Cursor grow on hover
+  document.querySelectorAll('a, button, .product-card, .occasion-pill').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '28px';
+      cursor.style.height = '28px';
+      cursor.style.background = 'var(--deep-rose)';
+      trail.style.width = '60px';
+      trail.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '16px';
+      cursor.style.height = '16px';
+      cursor.style.background = 'var(--rose)';
+      trail.style.width = '40px';
+      trail.style.height = '40px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Wishlist toggle
+  document.querySelectorAll('.product-wishlist').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const svg = btn.querySelector('svg path');
+      if (btn.dataset.liked) {
+        delete btn.dataset.liked;
+        svg.setAttribute('fill', 'none');
+      } else {
+        btn.dataset.liked = '1';
+        svg.setAttribute('fill', 'var(--rose)');
+      }
+    });
+  });
+
+  // Newsletter
+  document.querySelector('.newsletter-btn').addEventListener('click', () => {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value && input.value.includes('@')) {
+      input.value = '';
+      input.placeholder = '✓ Terima kasih! Promo dikirim ke email kamu';
+      setTimeout(() => { input.placeholder = 'Masukkan email kamu...'; }, 3000);
+    }
+  });
+
+  // Add to cart feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+      btn.style.background = 'var(--green)';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+      }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
