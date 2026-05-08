@@ -806,7 +806,589 @@
   .reveal.visible {
     opacity: 1;
     transform: none;
-}
+  }
+
+  /* ───── HAMBURGER MENU ───── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--dark);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ───── MODAL OVERLAY PAGES ───── */
+  .modal-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: var(--cream);
+    overflow-y: auto;
+    animation: pageSlideIn 0.35s ease;
+  }
+  .modal-page.active { display: block; }
+  @keyframes pageSlideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,126,106,0.15);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 10;
+  }
+  .modal-back {
+    width: 38px; height: 38px;
+    border: 1.5px solid rgba(201,126,106,0.3);
+    border-radius: 50%;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    transition: border-color 0.3s, color 0.3s;
+    flex-shrink: 0;
+  }
+  .modal-back:hover { border-color: var(--rose); color: var(--rose); }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .modal-body { padding: 2.5rem 2rem 5rem; max-width: 760px; margin: 0 auto; }
+
+  /* ───── FORM FIELDS ───── */
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid rgba(201,126,106,0.25);
+    border-radius: 12px;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--rose); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ───── CONTACT PAGE ───── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .contact-info-card {
+    background: var(--blush);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+  .contact-info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .contact-info-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .contact-icon {
+    width: 42px; height: 42px;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-item-text strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.15rem;
+  }
+  .contact-item-text span {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .contact-social-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .social-btn {
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(201,126,106,0.3);
+    background: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+  .social-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+  /* ───── CHECKOUT PAGE ───── */
+  .checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .checkout-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(201,126,106,0.15);
+  }
+  .order-summary-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.75rem;
+    border: 1.5px solid rgba(201,126,106,0.12);
+    position: sticky;
+    top: 90px;
+  }
+  .order-item {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201,126,106,0.1);
+  }
+  .order-item:last-of-type { border-bottom: none; }
+  .order-item-img {
+    width: 54px; height: 54px;
+    border-radius: 12px;
+    background: var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .order-item-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .order-item-variant {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .order-item-price {
+    margin-left: auto;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--deep-rose);
+    flex-shrink: 0;
+  }
+  .order-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .order-total-row.grand {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--dark);
+    border-top: 1.5px solid rgba(201,126,106,0.2);
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .delivery-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid rgba(201,126,106,0.2);
+    margin-bottom: 0.65rem;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .delivery-option.selected {
+    border-color: var(--rose);
+    background: rgba(201,126,106,0.05);
+  }
+  .delivery-option input[type="radio"] { accent-color: var(--rose); }
+  .delivery-label { flex: 1; }
+  .delivery-label strong { display: block; font-size: 0.9rem; color: var(--dark); }
+  .delivery-label span { font-size: 0.78rem; color: var(--muted); }
+  .delivery-price { font-size: 0.9rem; font-weight: 500; color: var(--deep-rose); }
+
+  /* ───── PAYMENT PAGE ───── */
+  .pay-method {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    border: 1.5px solid rgba(201,126,106,0.2);
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .pay-method.selected {
+    border-color: var(--rose);
+    background: rgba(201,126,106,0.06);
+  }
+  .pay-method input[type="radio"] { accent-color: var(--rose); }
+  .pay-method-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--light-gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .pay-method-info strong { display: block; font-size: 0.9rem; color: var(--dark); }
+  .pay-method-info span { font-size: 0.78rem; color: var(--muted); }
+  .pay-transfer-box {
+    background: var(--light-gold);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .pay-transfer-box h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .pay-bank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .pay-bank-row span { font-size: 0.9rem; color: var(--dark); }
+  .pay-bank-row strong { font-size: 1rem; color: var(--deep-rose); font-weight: 600; }
+  .copy-btn {
+    padding: 0.35rem 0.85rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--rose);
+    background: none;
+    font-size: 0.75rem;
+    color: var(--rose);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .copy-btn:hover { background: var(--rose); color: #fff; }
+
+  /* ───── NOTA/RECEIPT PAGE ───── */
+  .nota-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1.5px solid rgba(201,126,106,0.12);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .nota-header {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed rgba(201,126,106,0.3);
+    margin-bottom: 1.5rem;
+  }
+  .nota-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-style: italic;
+    color: var(--deep-rose);
+    margin-bottom: 0.4rem;
+  }
+  .nota-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(107,143,113,0.1);
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    margin-top: 0.75rem;
+  }
+  .nota-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    margin-bottom: 0.65rem;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .nota-row span:first-child { color: var(--muted); }
+  .nota-row span:last-child { color: var(--dark); font-weight: 500; text-align: right; }
+  .nota-divider {
+    border: none;
+    border-top: 1px dashed rgba(201,126,106,0.25);
+    margin: 1.25rem 0;
+  }
+  .nota-grand {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .nota-grand span:last-child { color: var(--deep-rose); }
+  .nota-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .btn-outline {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid rgba(201,126,106,0.3);
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.3s, color 0.3s;
+    min-width: 0;
+  }
+  .btn-outline:hover { border-color: var(--rose); color: var(--rose); }
+  .btn-full {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .btn-full:hover { background: var(--deep-rose); }
+  .btn-full-rose {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--deep-rose);
+    color: #fff;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 1rem;
+  }
+  .btn-full-rose:hover { background: var(--rose); }
+  .nota-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(201,126,106,0.08);
+  }
+  .nota-item-row:last-child { border-bottom: none; }
+  .nota-item-name { font-size: 0.9rem; color: var(--dark); }
+  .nota-item-qty { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+  .nota-item-price { font-size: 0.9rem; font-weight: 500; color: var(--deep-rose); }
+
+  /* ───── STEP INDICATOR ───── */
+  .step-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 1.25rem 2rem;
+    background: #fff;
+    border-bottom: 1px solid rgba(201,126,106,0.1);
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+  }
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(201,126,106,0.15);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.3s, color 0.3s;
+  }
+  .step-circle.active { background: var(--rose); color: #fff; }
+  .step-circle.done { background: var(--green); color: #fff; }
+  .step-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .step-label.active { color: var(--rose); font-weight: 500; }
+  .step-line {
+    flex: 1;
+    height: 1.5px;
+    background: rgba(201,126,106,0.2);
+    margin: 0 0.5rem;
+    flex-shrink: 0;
+    max-width: 40px;
+  }
+
+  /* ───── MOBILE RESPONSIVE ───── */
+  @media (max-width: 768px) {
+    /* Nav mobile */
+    nav {
+      padding: 1rem 1.25rem;
+    }
+    .nav-links {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 90;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 1.25rem; }
+    .nav-cta { display: none; }
+    .nav-hamburger { display: flex; z-index: 95; }
+
+    /* Hero mobile */
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .hero-left {
+      padding: 7rem 1.5rem 2rem;
+    }
+    .hero-right {
+      height: 320px;
+    }
+    .hero-stats { gap: 1.5rem; }
+    .floating-card { display: none; }
+
+    /* Products */
+    .products-section { padding: 4rem 1.25rem; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .product-card:first-child { grid-row: span 1; }
+    .product-card:first-child .product-img { height: 220px; }
+
+    /* Occasions */
+    .occasions-section { padding: 3.5rem 1.25rem; }
+
+    /* Promise */
+    .promise-section {
+      padding: 4rem 1.25rem;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .promise-visual { height: 280px; }
+    .promise-big-circle { width: 240px; height: 240px; }
+    .promise-ring { width: 290px; height: 290px; }
+
+    /* Testimonials */
+    .testimonials-section { padding: 4rem 1.25rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    /* Newsletter */
+    .newsletter-section { padding: 4rem 1.25rem; }
+    .newsletter-form { flex-direction: column; border-radius: 16px; padding: 0.75rem; }
+    .newsletter-input { padding: 0.7rem 0.75rem; }
+    .newsletter-btn { border-radius: 12px; padding: 0.85rem; }
+
+    /* Footer */
+    footer { padding: 3rem 1.25rem 2rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+
+    /* Modal pages */
+    .modal-body { padding: 1.5rem 1.25rem 5rem; }
+    .modal-header { padding: 1rem 1.25rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .checkout-grid { grid-template-columns: 1fr; }
+    .order-summary-box { position: static; }
+    .form-row { grid-template-columns: 1fr; }
+    .step-label { display: none; }
+    .nota-actions { flex-direction: column; }
+    .btn-outline { width: 100%; flex: none; }
+  }
+
+  @media (max-width: 400px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -817,13 +1399,22 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">ghi<span>blossom</span></div>
-  <ul class="nav-links">
-    <li><a href="#produk">Koleksi</a></li>
-    <li><a href="#occasion">Momen</a></li>
-    <li><a href="#tentang">Tentang</a></li>
-    <li><a href="#kontak">Kontak</a></li>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#produk" onclick="closeNav()">Koleksi</a></li>
+    <li><a href="#occasion" onclick="closeNav()">Momen</a></li>
+    <li><a href="#tentang" onclick="closeNav()">Tentang</a></li>
+    <li><a href="#" onclick="openPage('contactPage');closeNav();return false;">Kontak</a></li>
   </ul>
-  <a href="#produk" class="nav-cta">Pesan Sekarang</a>
+  <div style="display:flex;align-items:center;gap:0.75rem;">
+    <button onclick="openPage('checkoutPage')" style="position:relative;background:none;border:none;cursor:pointer;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:color 0.3s;" title="Keranjang">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span style="position:absolute;top:4px;right:4px;width:16px;height:16px;background:var(--rose);border-radius:50%;font-size:0.6rem;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;">2</span>
+    </button>
+    <a href="#produk" class="nav-cta">Pesan Sekarang</a>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -1347,7 +1938,7 @@
       <div class="testi-author">
         <div class="testi-avatar">RP</div>
         <div>
-          <span class="testi-name">Rina & Pandu</span>
+          <span class="testi-name">Rachel & Pandu</span>
           <span class="testi-role">Pasangan Pengantin</span>
         </div>
       </div>
@@ -1407,7 +1998,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Ghiblossom. Semua hak dilindungi. Dibuat dengan 🌸 di Jakarta.</p>
+    <p>© 2026 Ghiblossom. Semua hak dilindungi. Dibuat dengan 🌸 segar di Jakarta.</p>
     <div class="footer-socials">
       <a href="#">ig</a>
       <a href="#">wa</a>
@@ -1417,44 +2008,596 @@
   </div>
 </footer>
 
+<!-- ═══════════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════════ -->
+<div class="modal-page" id="contactPage">
+  <div class="modal-header">
+    <button class="modal-back" onclick="closePage('contactPage')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <span class="modal-title">Hubungi Kami</span>
+  </div>
+  <div class="modal-body">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div>
+        <div class="contact-info-card">
+          <h3>Hai! 🌸</h3>
+          <p>Kami dengan senang hati membantu kamu. Hubungi kami melalui berbagai cara di bawah ini atau isi formulir dan kami akan membalas dalam 1x24 jam.</p>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Alamat Toko</strong>
+              <span>Jl. Raya Pasar Minggu No. 5, Jakarta Selatan 14730</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <strong>WhatsApp</strong>
+              <span>+62 895-6875-3241</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>xeghia@ghiblossom.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-item-text">
+              <strong>Jam Operasional</strong>
+              <span>Senin – Minggu, 08.00 – 20.00 WIB</span>
+            </div>
+          </div>
+          <div class="contact-social-row">
+            <a class="social-btn" href="#">📸 IG: GHIBLOSSOM</a>
+            <a class="social-btn" href="#">💬 WA: 0895-6875-3241</a>
+            <a class="social-btn" href="#">🎵 GHIBLOSSOM</a>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div>
+        <p style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;color:var(--dark);margin-bottom:1.5rem;">Kirim Pesan</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" placeholder="Nama kamu...">
+          </div>
+          <div class="form-group">
+            <label>Nomor HP / WA</label>
+            <input type="tel" placeholder="+62...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@kamu.com">
+        </div>
+        <div class="form-group">
+          <label>Topik</label>
+          <select>
+            <option>Pertanyaan Produk</option>
+            <option>Status Pesanan</option>
+            <option>Custom Order / Wedding</option>
+            <option>Keluhan / Masukan</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pesan</label>
+          <textarea placeholder="Tulis pesanmu di sini..."></textarea>
+        </div>
+        <button class="btn-full" onclick="handleContact()">Kirim Pesan 🌸</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CHECKOUT PAGE
+═══════════════════════════════════════════ -->
+<div class="modal-page" id="checkoutPage">
+  <div class="modal-header">
+    <button class="modal-back" onclick="closePage('checkoutPage')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <span class="modal-title">Checkout</span>
+  </div>
+  <!-- Step bar -->
+  <div class="step-bar">
+    <div class="step-item">
+      <div class="step-circle active">1</div>
+      <span class="step-label active">Checkout</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-circle">2</div>
+      <span class="step-label">Pembayaran</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-circle">3</div>
+      <span class="step-label">Konfirmasi</span>
+    </div>
+  </div>
+  <div class="modal-body">
+    <div class="checkout-grid">
+      <!-- Form kiri -->
+      <div>
+        <p class="checkout-section-title">📍 Alamat Pengiriman</p>
+        <div class="form-group">
+          <label>Nama Penerima</label>
+          <input type="text" placeholder="Nama lengkap penerima...">
+        </div>
+        <div class="form-group">
+          <label>Nomor HP / WA</label>
+          <input type="tel" placeholder="+62...">
+        </div>
+        <div class="form-group">
+          <label>Alamat Lengkap</label>
+          <textarea placeholder="Jl. Nama Jalan No. 1, RT/RW, Kelurahan, Kecamatan..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kota</label>
+            <input type="text" placeholder="Jakarta Selatan">
+          </div>
+          <div class="form-group">
+            <label>Kode Pos</label>
+            <input type="text" placeholder="12345">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Catatan untuk Kurir (opsional)</label>
+          <input type="text" placeholder="Contoh: Titip ke satpam, gedung warna biru...">
+        </div>
+
+        <p class="checkout-section-title" style="margin-top:2rem;">🚚 Pilih Pengiriman</p>
+        <label class="delivery-option selected" id="del1" onclick="selectDelivery('del1')">
+          <input type="radio" name="delivery" checked>
+          <div class="delivery-label">
+            <strong>Express (2–4 jam)</strong>
+            <span>Dijamin sampai hari ini</span>
+          </div>
+          <span class="delivery-price">Rp 25.000</span>
+        </label>
+        <label class="delivery-option" id="del2" onclick="selectDelivery('del2')">
+          <input type="radio" name="delivery">
+          <div class="delivery-label">
+            <strong>Regular (Besok)</strong>
+            <span>Estimasi besok pukul 09.00–18.00</span>
+          </div>
+          <span class="delivery-price">Rp 15.000</span>
+        </label>
+        <label class="delivery-option" id="del3" onclick="selectDelivery('del3')">
+          <input type="radio" name="delivery">
+          <div class="delivery-label">
+            <strong>Ambil di Toko</strong>
+            <span>Gratis! Siap dalam 1–2 jam</span>
+          </div>
+          <span class="delivery-price">Gratis</span>
+        </label>
+
+        <div class="form-group" style="margin-top:1.5rem;">
+          <label>Kode Voucher (opsional)</label>
+          <div style="display:flex;gap:0.5rem;">
+            <input type="text" placeholder="Masukkan kode voucher..." style="flex:1;">
+            <button style="padding:0.85rem 1.2rem;background:var(--dark);color:#fff;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;white-space:nowrap;">Pakai</button>
+          </div>
+        </div>
+
+        <button class="btn-full-rose" onclick="openPage('paymentPage')">Lanjut ke Pembayaran →</button>
+      </div>
+
+      <!-- Order summary kanan -->
+      <div class="order-summary-box">
+        <p style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:1.25rem;">Ringkasan Pesanan</p>
+        <div class="order-item">
+          <div class="order-item-img">🌹</div>
+          <div>
+            <div class="order-item-name">Rose Bloom Bouquet</div>
+            <div class="order-item-variant">Merah · 12 tangkai · ×1</div>
+          </div>
+          <div class="order-item-price">Rp 285.000</div>
+        </div>
+        <div class="order-item">
+          <div class="order-item-img">🌸</div>
+          <div>
+            <div class="order-item-name">Sakura Dream</div>
+            <div class="order-item-variant">Mix Pink · 20 tangkai · ×1</div>
+          </div>
+          <div class="order-item-price">Rp 320.000</div>
+        </div>
+        <div class="order-total-row" style="margin-top:1rem;">
+          <span>Subtotal</span><span>Rp 605.000</span>
+        </div>
+        <div class="order-total-row">
+          <span>Ongkos Kirim</span><span>Rp 25.000</span>
+        </div>
+        <div class="order-total-row">
+          <span>Diskon Voucher</span><span style="color:var(--green);">-Rp 0</span>
+        </div>
+        <div class="order-total-row grand">
+          <span>Total</span><span>Rp 630.000</span>
+        </div>
+        <div style="margin-top:1.25rem;padding:0.85rem 1rem;background:rgba(107,143,113,0.1);border-radius:10px;font-size:0.8rem;color:var(--green);">
+          🌱 Kemasan biodegradable · Bunga segar hari ini
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAYMENT PAGE
+═══════════════════════════════════════════ -->
+<div class="modal-page" id="paymentPage">
+  <div class="modal-header">
+    <button class="modal-back" onclick="closePage('paymentPage')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <span class="modal-title">Pembayaran</span>
+  </div>
+  <div class="step-bar">
+    <div class="step-item">
+      <div class="step-circle done">✓</div>
+      <span class="step-label">Checkout</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-circle active">2</div>
+      <span class="step-label active">Pembayaran</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-circle">3</div>
+      <span class="step-label">Konfirmasi</span>
+    </div>
+  </div>
+  <div class="modal-body">
+    <div class="checkout-grid">
+      <div>
+        <p class="checkout-section-title">💳 Pilih Metode Pembayaran</p>
+
+        <label class="pay-method selected" id="pm1" onclick="selectPayment('pm1')">
+          <input type="radio" name="payment" checked>
+          <div class="pay-method-icon">🏦</div>
+          <div class="pay-method-info">
+            <strong>Transfer Bank</strong>
+            <span>BCA, Mandiri, BNI, BRI</span>
+          </div>
+        </label>
+        <label class="pay-method" id="pm2" onclick="selectPayment('pm2')">
+          <input type="radio" name="payment">
+          <div class="pay-method-icon">💚</div>
+          <div class="pay-method-info">
+            <strong>GoPay / OVO / Dana</strong>
+            <span>E-wallet instan</span>
+          </div>
+        </label>
+        <label class="pay-method" id="pm3" onclick="selectPayment('pm3')">
+          <input type="radio" name="payment">
+          <div class="pay-method-icon">📱</div>
+          <div class="pay-method-info">
+            <strong>QRIS</strong>
+            <span>Scan & bayar semua aplikasi</span>
+          </div>
+        </label>
+        <label class="pay-method" id="pm4" onclick="selectPayment('pm4')">
+          <input type="radio" name="payment">
+          <div class="pay-method-icon">💵</div>
+          <div class="pay-method-info">
+            <strong>Bayar di Tempat (COD)</strong>
+            <span>Hanya untuk area Jakarta</span>
+          </div>
+        </label>
+
+        <!-- Transfer detail -->
+        <div class="pay-transfer-box" id="transferBox">
+          <h4>Detail Transfer Bank</h4>
+          <div style="margin-bottom:1rem;">
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <button onclick="selectBank(this,'BCA')" style="padding:0.4rem 0.9rem;border-radius:8px;border:1.5px solid var(--rose);background:var(--rose);color:#fff;font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;">BCA</button>
+              <button onclick="selectBank(this,'Mandiri')" style="padding:0.4rem 0.9rem;border-radius:8px;border:1.5px solid rgba(201,126,106,0.3);background:none;color:var(--muted);font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;">Mandiri</button>
+              <button onclick="selectBank(this,'BNI')" style="padding:0.4rem 0.9rem;border-radius:8px;border:1.5px solid rgba(201,126,106,0.3);background:none;color:var(--muted);font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;">BNI</button>
+              <button onclick="selectBank(this,'BRI')" style="padding:0.4rem 0.9rem;border-radius:8px;border:1.5px solid rgba(201,126,106,0.3);background:none;color:var(--muted);font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;">BRI</button>
+            </div>
+            <div class="pay-bank-row">
+              <span>Nama Rekening</span>
+              <strong>XEGHIA HAFIDZA S</strong>
+            </div>
+            <div class="pay-bank-row" id="noRekRow">
+              <span>No. Rekening</span>
+              <strong id="noRek">1234-5678-9101</strong>
+            </div>
+            <div class="pay-bank-row" style="margin-top:0.5rem;">
+              <span>Jumlah Transfer</span>
+              <strong style="color:var(--deep-rose);">Rp 630.000</strong>
+            </div>
+            <button class="copy-btn" style="margin-top:0.85rem;" onclick="copyRek()">Salin No. Rekening</button>
+          </div>
+          <p style="font-size:0.78rem;color:var(--muted);line-height:1.5;">⚠️ Harap transfer sesuai jumlah tepat agar pesanan segera diproses. Pesanan akan diproses setelah pembayaran terkonfirmasi.</p>
+        </div>
+
+        <div class="form-group" style="margin-top:1.5rem;">
+          <label>Upload Bukti Transfer (opsional)</label>
+          <input type="file" accept="image/*" style="padding:0.6rem 0.85rem;">
+        </div>
+
+        <button class="btn-full-rose" onclick="openPage('notaPage')">Konfirmasi Pembayaran ✓</button>
+        <p style="text-align:center;font-size:0.8rem;color:var(--muted);margin-top:1rem;">Dengan melanjutkan, kamu menyetujui syarat & ketentuan Ghiblossom</p>
+      </div>
+
+      <!-- Summary -->
+      <div class="order-summary-box">
+        <p style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:1.25rem;">Ringkasan Pesanan</p>
+        <div class="order-item">
+          <div class="order-item-img">🌹</div>
+          <div>
+            <div class="order-item-name">Rose Bloom Bouquet</div>
+            <div class="order-item-variant">Merah · 12 tangkai</div>
+          </div>
+          <div class="order-item-price">Rp 285.000</div>
+        </div>
+        <div class="order-item">
+          <div class="order-item-img">🌸</div>
+          <div>
+            <div class="order-item-name">Sakura Dream</div>
+            <div class="order-item-variant">Mix Pink · 20 tangkai</div>
+          </div>
+          <div class="order-item-price">Rp 320.000</div>
+        </div>
+        <div class="order-total-row" style="margin-top:1rem;">
+          <span>Subtotal</span><span>Rp 605.000</span>
+        </div>
+        <div class="order-total-row">
+          <span>Ongkir Express</span><span>Rp 25.000</span>
+        </div>
+        <div class="order-total-row grand">
+          <span>Total</span><span>Rp 630.000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     NOTA / RECEIPT PAGE
+═══════════════════════════════════════════ -->
+<div class="modal-page" id="notaPage">
+  <div class="modal-header">
+    <button class="modal-back" onclick="closePage('notaPage')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <span class="modal-title">Nota Pesanan</span>
+  </div>
+  <div class="step-bar">
+    <div class="step-item">
+      <div class="step-circle done">✓</div>
+      <span class="step-label">Checkout</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-circle done">✓</div>
+      <span class="step-label">Pembayaran</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-circle active">3</div>
+      <span class="step-label active">Konfirmasi</span>
+    </div>
+  </div>
+  <div class="modal-body">
+    <div style="text-align:center;margin-bottom:2rem;">
+      <div style="width:72px;height:72px;background:rgba(107,143,113,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem;">✅</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--dark);margin-bottom:0.5rem;">Pesanan Dikonfirmasi!</h2>
+      <p style="font-size:0.9rem;color:var(--muted);font-weight:300;">Terima kasih sudah membeli di Ghiblossom 🌸<br>Kami akan segera memproses pesananmu.</p>
+    </div>
+
+    <div class="nota-card">
+      <div class="nota-header">
+        <div class="nota-logo">ghi<span style="color:var(--rose)">blossom</span></div>
+        <div style="font-size:0.8rem;color:var(--muted);">every petal tells a story</div>
+        <div class="nota-status">
+          <span style="width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;"></span>
+          Pesanan Dikonfirmasi
+        </div>
+      </div>
+
+      <div class="nota-row">
+        <span>No. Pesanan</span>
+        <span>#GHB-20260508-4291</span>
+      </div>
+      <div class="nota-row">
+        <span>Tanggal</span>
+        <span>26 Mei 2026, 14.00 WIB</span>
+      </div>
+      <div class="nota-row">
+        <span>Penerima</span>
+        <span>Nama Penerima</span>
+      </div>
+      <div class="nota-row">
+        <span>Pengiriman</span>
+        <span>Express (2–4 jam)</span>
+      </div>
+      <div class="nota-row">
+        <span>Pembayaran</span>
+        <span>Transfer BCA</span>
+      </div>
+
+      <hr class="nota-divider">
+      <p style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem;font-weight:500;">Detail Pesanan</p>
+
+      <div class="nota-item-row">
+        <div>
+          <div class="nota-item-name">Rose Bloom Bouquet</div>
+          <div class="nota-item-qty">Merah · 12 tangkai · ×1</div>
+        </div>
+        <div class="nota-item-price">Rp 285.000</div>
+      </div>
+      <div class="nota-item-row">
+        <div>
+          <div class="nota-item-name">Sakura Dream</div>
+          <div class="nota-item-qty">Mix Pink · 20 tangkai · ×1</div>
+        </div>
+        <div class="nota-item-price">Rp 320.000</div>
+      </div>
+
+      <hr class="nota-divider">
+      <div class="nota-row">
+        <span>Subtotal</span>
+        <span>Rp 605.000</span>
+      </div>
+      <div class="nota-row">
+        <span>Ongkos Kirim</span>
+        <span>Rp 25.000</span>
+      </div>
+      <div class="nota-row">
+        <span>Diskon</span>
+        <span style="color:var(--green);">- Rp 0</span>
+      </div>
+      <hr class="nota-divider">
+      <div class="nota-grand">
+        <span>Total Dibayar</span>
+        <span>Rp 630.000</span>
+      </div>
+
+      <div class="nota-actions">
+        <button class="btn-outline" onclick="window.print()">🖨️ Cetak Nota</button>
+        <button class="btn-outline" onclick="shareNota()">📤 Bagikan</button>
+      </div>
+      <button class="btn-full" style="margin-top:0.75rem;" onclick="closePage('notaPage');closePage('paymentPage');closePage('checkoutPage');">Kembali ke Beranda 🌸</button>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem;padding:1.5rem;background:var(--light-gold);border-radius:16px;max-width:540px;margin-left:auto;margin-right:auto;">
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;">📱 Butuh bantuan? Hubungi kami di WhatsApp<br>
+      <a href="#" onclick="openPage('contactPage')" style="color:var(--rose);font-weight:500;text-decoration:none;">+62 812-3456-7890</a></p>
+    </div>
+  </div>
+</div>
+
 <script>
   // Custom cursor
   const cursor = document.getElementById('cursor');
   const trail = document.getElementById('cursorTrail');
   let mx = 0, my = 0, tx = 0, ty = 0;
 
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-  });
-
-  function animateTrail() {
-    tx += (mx - tx) * 0.15;
-    ty += (my - ty) * 0.15;
-    trail.style.left = tx + 'px';
-    trail.style.top = ty + 'px';
-    requestAnimationFrame(animateTrail);
+  // Hide custom cursor on touch devices
+  if ('ontouchstart' in window) {
+    document.body.style.cursor = 'auto';
+    if (cursor) cursor.style.display = 'none';
+    if (trail) trail.style.display = 'none';
+  } else {
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    function animateTrail() {
+      tx += (mx - tx) * 0.15;
+      ty += (my - ty) * 0.15;
+      trail.style.left = tx + 'px';
+      trail.style.top = ty + 'px';
+      requestAnimationFrame(animateTrail);
+    }
+    animateTrail();
+    document.querySelectorAll('a, button, .product-card, .occasion-pill').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '28px'; cursor.style.height = '28px';
+        cursor.style.background = 'var(--deep-rose)';
+        trail.style.width = '60px'; trail.style.height = '60px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '16px'; cursor.style.height = '16px';
+        cursor.style.background = 'var(--rose)';
+        trail.style.width = '40px'; trail.style.height = '40px';
+      });
+    });
   }
-  animateTrail();
 
-  // Cursor grow on hover
-  document.querySelectorAll('a, button, .product-card, .occasion-pill').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.width = '28px';
-      cursor.style.height = '28px';
-      cursor.style.background = 'var(--deep-rose)';
-      trail.style.width = '60px';
-      trail.style.height = '60px';
+  // Hamburger nav
+  function toggleNav() {
+    const links = document.getElementById('navLinks');
+    const ham = document.getElementById('hamburger');
+    links.classList.toggle('open');
+    ham.classList.toggle('open');
+  }
+  function closeNav() {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+
+  // Modal pages
+  function openPage(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePage(id) {
+    document.getElementById(id).classList.remove('active');
+    // Only restore scroll if no other modal is open
+    const anyOpen = document.querySelector('.modal-page.active');
+    if (!anyOpen) document.body.style.overflow = '';
+  }
+
+  // Delivery selection
+  function selectDelivery(id) {
+    document.querySelectorAll('.delivery-option').forEach(el => el.classList.remove('selected'));
+    document.getElementById(id).classList.add('selected');
+  }
+
+  // Payment method selection
+  function selectPayment(id) {
+    document.querySelectorAll('.pay-method').forEach(el => el.classList.remove('selected'));
+    document.getElementById(id).classList.add('selected');
+    const transferBox = document.getElementById('transferBox');
+    transferBox.style.display = (id === 'pm1') ? 'block' : 'none';
+  }
+
+  // Bank selection
+  const bankNos = { BCA: '1234-5678-9012', Mandiri: '9876-5432-1098', BNI: '5544-3322-1100', BRI: '6677-8899-0011' };
+  function selectBank(btn, bank) {
+    document.querySelectorAll('#transferBox button').forEach(b => {
+      b.style.background = 'none'; b.style.color = 'var(--muted)';
+      b.style.borderColor = 'rgba(201,126,106,0.3)';
     });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.width = '16px';
-      cursor.style.height = '16px';
-      cursor.style.background = 'var(--rose)';
-      trail.style.width = '40px';
-      trail.style.height = '40px';
-    });
-  });
+    btn.style.background = 'var(--rose)'; btn.style.color = '#fff';
+    btn.style.borderColor = 'var(--rose)';
+    document.getElementById('noRek').textContent = bankNos[bank];
+  }
+
+  // Copy rekening
+  function copyRek() {
+    const rek = document.getElementById('noRek').textContent;
+    navigator.clipboard.writeText(rek.replace(/-/g,''));
+    const btn = event.target;
+    btn.textContent = '✓ Disalin!';
+    setTimeout(() => btn.textContent = 'Salin No. Rekening', 2000);
+  }
+
+  // Contact form
+  function handleContact() {
+    const btn = event.target;
+    btn.textContent = '✓ Pesan terkirim! Kami akan segera menghubungi kamu.';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = 'Kirim Pesan 🌸';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // Share nota
+  function shareNota() {
+    if (navigator.share) {
+      navigator.share({ title: 'Nota Ghiblossom #GHB-20260508-4291', text: 'Pesanan saya di Ghiblossom sudah dikonfirmasi! 🌸', url: window.location.href });
+    } else {
+      navigator.clipboard.writeText('Nota Ghiblossom #GHB-20260508-4291 | Total Rp 630.000');
+      alert('Nomor nota disalin!');
+    }
+  }
 
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
